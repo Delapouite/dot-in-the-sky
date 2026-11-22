@@ -14,7 +14,6 @@ xkb_keymap {
   // /usr/share/X11/xkb/compat/complete
   xkb_compatibility {
     include "complete"
-    virtual_modifiers Shift;
 
     interpret ISO_Level2_Latch {
       action = LatchMods(modifiers = Shift);
