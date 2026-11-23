@@ -1,3 +1,5 @@
+# https://man.archlinux.org/man/git-config.1#Syntax
+
 [user]
 	email = delapouite@gmail.com
 	name = Delapouite
@@ -15,7 +17,11 @@
 [core]
 	editor = kak
 	hooksPath = ~/.config/git/hooks/
-	# pager = delta --theme='Monokai Extended'
+	pager = delta
+
+[interactive]
+	# git add --patch
+	diffFilter = delta --color-only
 
 [alias]
 	# plurals
@@ -58,8 +64,18 @@
 	s = status --short --branch
 	ui = !gitui
 
+	tlog = -c diff.external=difft log --ext-diff
+	tshow = -c diff.external=difft show --ext-diff
+	tdiff = -c diff.external=difft diff
+
+[init]
+	defaultBranch = main
+
 [log]
 	date = iso
+
+[fetch]
+	prune = true
 
 [push]
 	default = simple
@@ -71,10 +87,27 @@
 	showUntrackedFiles = all
 
 [diff]
+	tool = difftastic
 	wordRegex = .
+
+[difftool]
+	prompt = false
+
+[difftool "difftastic"]
+	cmd = difft "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
 
 [color]
 	ui = auto
+
+[color "diff"]
+	# commit
+	frag = "cyan"
+	# func
+	meta = "yellow"
+	new = "green"
+	old = "red"
+	# plain
+	# whitespace
 
 [merge]
 	tool = meld
@@ -85,7 +118,15 @@
 [rerere]
 	enabled = true
 
-[fetch]
-	prune = true
-[init]
-	defaultBranch = main
+[delta]
+	commit-style = raw
+	commit-decoration-style = box yellow ul
+	file-style = cyan
+	file-decoration-style = box cyan ul
+	hunk-header-decoration-style = box blue ul
+	hunk-label = hunk
+	hyperlinks = true
+	line-numbers = false
+	navigate = true
+	side-by-side = true
+	tabs = 4
