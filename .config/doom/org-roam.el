@@ -3,7 +3,7 @@
 (use-package! org-roam
   :custom
 
-  (org-roam-directory "~/Sync/org/roam")
+  (org-roam-directory "~/sync/org/roam")
   (org-roam-capture-templates
    '(("d" "default" plain "%?"
       :target (file+head "${slug}.org" "#+title: ${title}\n#+filetags:")

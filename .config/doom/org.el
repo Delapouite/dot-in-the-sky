@@ -1,8 +1,6 @@
 ;;; org.el -*- lexical-binding: t; -*-
 
-;; If you use `org' and don't want your org files in the default location below,
-;; change `org-directory'. It must be set before org loads!
-(setq org-directory "~/Sync/org/")
+(setq org-directory "~/sync/org/")
 (setq org-element-use-cache nil)
 
 (load! "org-link.el")
