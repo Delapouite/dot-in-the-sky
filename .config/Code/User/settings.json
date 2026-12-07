@@ -49,7 +49,7 @@
   },
   "explorer.sortOrder": "type",
 
-  "extensions.autoUpdate": false,
+  "extensions.autoUpdate": "off",
   "extensions.ignoreRecommendations": true,
 
   "files.exclude": {
@@ -155,8 +155,8 @@
       "name": "personal",
       "path": "~/.local/share/dictionaries/personal.dictionary",
       "scope": "user",
-      "addWords": true
-    }
+      "addWords": true,
+    },
   },
   "cosmosDB.showSavePrompt": false,
   "deno.codeLens.implementations": true,
@@ -182,25 +182,25 @@
   "prettier.semi": false,
   "prettier.trailingComma": "all",
   "[css][html][javascript][json][jsonc][markdown][scss][typescript][typescriptreact][yaml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "[terraform][terraform-vars]": {
-    "editor.defaultFormatter": "hashicorp.terraform"
+    "editor.defaultFormatter": "hashicorp.terraform",
   },
   "ini.format.enable": false,
   // schemas
   "json.schemas": [
     {
       "fileMatch": ["nest-cli.json"],
-      "url": "https://json.schemastore.org/nest-cli"
+      "url": "https://json.schemastore.org/nest-cli",
     },
     {
       "fileMatch": ["angular.json"],
-      "url": "https://raw.githubusercontent.com/angular/angular-cli/master/packages/angular/cli/lib/config/workspace-schema.json"
+      "url": "https://raw.githubusercontent.com/angular/angular-cli/master/packages/angular/cli/lib/config/workspace-schema.json",
     },
     {
       "fileMatch": ["cypress.json", "cypress-config-dev.json"],
-      "url": "https://raw.githubusercontent.com/cypress-io/cypress/v9.5.3/cli/schema/cypress.schema.json"
+      "url": "https://raw.githubusercontent.com/cypress-io/cypress/v9.5.3/cli/schema/cypress.schema.json",
     },
     {
       "fileMatch": ["manifest.json"],
@@ -227,16 +227,16 @@
       "decorations": {
         "applyTo": "main",
         "backgroundColor": "$editor.hoverHighlightBackground",
-        "isWholeLine": false
+        "isWholeLine": false,
       },
       "onEnterMode": [
         [
           ".selections.restore",
           {
             "register": " ^",
-            "try": true
-          }
-        ]
+            "try": true,
+          },
+        ],
       ],
       "onLeaveMode": [
         [
@@ -247,21 +247,21 @@
               "borderColor": "$editor.selectionBackground",
               "borderStyle": "solid",
               "borderWidth": "2px",
-              "borderRadius": "1px"
+              "borderRadius": "1px",
             },
             "until": [
               [
                 "mode-did-change",
                 {
-                  "include": "normal"
-                }
+                  "include": "normal",
+                },
               ],
-              ["selections-did-change"]
-            ]
-          }
-        ]
-      ]
-    }
+              ["selections-did-change"],
+            ],
+          },
+        ],
+      ],
+    },
   },
   "dance.menus": {
     "buffer": {
