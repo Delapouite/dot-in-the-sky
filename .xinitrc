@@ -6,5 +6,4 @@ if [ -d /etc/X11/xinit/xinitrc.d ] ; then
 fi
 
 fish -c 'kb delafayette'
-
-i3
+ssh-agent i3
