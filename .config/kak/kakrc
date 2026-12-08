@@ -252,7 +252,7 @@ plug 'delapouite/kakoune-user-modes' %{
   map global user L ': enter-user-mode -lock lint<ret>' -docstring 'lint mode lock'
   map global user k ': enter-user-mode keep<ret>'       -docstring 'keep mode'
   map global user _ ': enter-user-mode trim<ret>'       -docstring 'trim mode'
-  map global user = ': enter-user-mode trim<ret>'       -docstring 'format mode'
+  map global user = ': enter-user-mode format<ret>'     -docstring 'format mode'
 }
 
 plug 'https://gitlab.com/FlyingWombat/case.kak' %{
@@ -307,7 +307,7 @@ define-command -hidden -params 1 extend-line-down %{
   execute-keys "<a-:>%arg{1}X"
 }
 
-define-command -hidden  -params 1 extend-line-up %{
+define-command -hidden -params 1 extend-line-up %{
   execute-keys "<a-:><a-;>%arg{1}K<a-;>"
   try %{
     execute-keys -draft ';<a-K>\n<ret>'
