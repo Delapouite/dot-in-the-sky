@@ -144,7 +144,7 @@ mode $openmode {
   bindsym l exec $term lf ; mode default
   bindsym m exec $term ncmpcpp ; mode default
   bindsym n exec $term node ; mode default
-  bindsym s exec "QT_ENABLE_HIGHDPI_SCALING=0 flameshot gui ; mode default"
+  bindsym s exec "QT_ENABLE_HIGHDPI_SCALING=0 flameshot gui" ; mode default
   # standalone terminal
   bindsym t exec kitty ; mode default
   bindsym u exec chromium ; mode default
