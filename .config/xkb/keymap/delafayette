@@ -1,202 +1,111 @@
 // To apply this keymap, use:
 // xkbcomp $HOME/.config/xkb/keymap/delafayette $DISPLAY
+// xkcbli compile-keymap $HOME/.config/xkb/keymap/delafayette
 
 // Main config files can be found in arch at /usr/share/X11/xkb/
 // See also /usr/include/X11/keysymdef.h
 
 xkb_keymap {
-  // /usr/share/X11/xkb/keycodes/evdev
-  xkb_keycodes { include "evdev" };
 
-  // /usr/share/X11/xkb/types/complete
-  xkb_types { include "complete" };
+// /usr/share/X11/xkb/keycodes/evdev
+xkb_keycodes { include "evdev" };
 
-  // /usr/share/X11/xkb/compat/complete
-  xkb_compatibility {
-    include "complete"
+// /usr/share/X11/xkb/types/complete
+xkb_types { include "complete" };
 
-    interpret ISO_Level2_Latch {
-      action = LatchMods(modifiers = Shift);
-    };
-  };
+// /usr/share/X11/xkb/compat/complete
+xkb_compatibility { include "complete" };
 
-  partial alphanumeric_keys modifier_keys
+partial alphanumeric_keys modifier_keys
+xkb_symbols "delafayette" {
+  // /usr/share/X11/xkb/symbols/pc
+  include "pc"
+  // /usr/share/X11/xkb/symbols/evdev
+  include "inet(evdev)"
 
-  xkb_symbols "delafayette" {
-    // /usr/share/X11/xkb/symbols/pc
-    include "pc"
-    // /usr/share/X11/xkb/symbols/evdev
-    include "inet(evdev)"
-    // /usr/share/X11/xkb/symbols/ctrl
-    include "ctrl(nocaps)" // CAPS is another Control_L
+  // Multi_key → compose (see https://cgit.freedesktop.org/xorg/lib/libX11/plain/nls/en_US.UTF-8/Compose.pre)
+  // NoSymbol → preserve previously defined symbol in lafayette
+  // VoidSymbol → don't produce anything
 
-    // Multi_key → compose (see https://cgit.freedesktop.org/xorg/lib/libX11/plain/nls/en_US.UTF-8/Compose.pre)
-    // NoSymbol → preserve previously defined symbol in lafayette
-    // VoidSymbol → don't produce anything
+  name[1] = "Delafayette";
+  key.type[1] = "EIGHT_LEVEL";
+  modifier_map Control { <CAPS> };
 
-    // The “OneDeadKey” is an ISO_Level3_Latch, i.e. a “dead AltGr” key.
-    // This is the only way to have a multi-purpose dead key with XKB.
+  // Digits
+  key <AE01> {[ 1               , exclam          , apostrophe      , exclamdown      , acute           , onesuperior     ]}; // 1 ! ' ¡ ´ ¹
+  key <AE02> {[ 2               , at              , U201C           , U2018           , parenleft       , twosuperior     ]}; // 2 @ “ ‘ ( ²
+  key <AE03> {[ 3               , numbersign      , U201D           , U2019           , parenright      , threesuperior   ]}; // 3 # ” ’ ) ³
+  key <AE04> {[ 4               , dollar          , quotedbl        , EuroSign        , grave           , foursuperior    ]}; // 4 $ " € ` ⁴
+  key <AE05> {[ 5               , percent         , U2030           , VoidSymbol      , VoidSymbol      , fivesuperior    ]}; // 5 % ‰     ⁵
+  key <AE06> {[ 6               , asciicircum     , VoidSymbol      , VoidSymbol      , VoidSymbol      , sixsuperior     ]}; // 6 ^       ⁶
+  key <AE07> {[ 7               , ampersand       , VoidSymbol      , VoidSymbol      , U2228           , sevensuperior   ]}; // 7 &     ∨ ⁷
+  key <AE08> {[ 8               , asterisk        , infinity        , VoidSymbol      , U2227           , eightsuperior   ]}; // 8 * ∞   ∧ ⁸
+  key <AE09> {[ 9               , parenleft       , VoidSymbol      , VoidSymbol      , VoidSymbol      , ninesuperior    ]}; // 9 (       ⁹
+  key <AE10> {[ 0               , parenright      , degree          , division        , VoidSymbol      , zerosuperior    ]}; // 0 ) ° ÷   ⁰
 
-    // The real AltGr key should be an ISO_Level5_Switch; however,
-    // ISO_Level5_Switch does not work as expected when applying this layout
-    // with xkbcomp, so let’s use two groups instead and make the AltGr key a group selector.
+  // Letters, first row
+  key <AD01> {[ q               , Q               , ae              , AE              , guillemotleft   , U2039           ]}; // q Q æ Æ « ‹
+  key <AD02> {[ w               , W               , eacute          , Eacute          , less            , lessthanequal   ]}; // w W é É < ≤
+  key <AD03> {[ e               , E               , egrave          , Egrave          , greater         , greaterthanequal]}; // e E è È > ≥
+  key <AD04> {[ r               , R               , registered      , trademark       , guillemotright  , U203A           ]}; // r R ® ™ » ›
+  key <AD05> {[ t               , T               , thorn           , Thorn           , VoidSymbol      , VoidSymbol      ]}; // t T þ Þ
+  key <AD06> {[ y               , Y               , dead_currency   , VoidSymbol      , brokenbar       , U2282           ]}; // y Y ¤   ¦ ⊂
+  key <AD07> {[ u               , U               , ugrave          , Ugrave          , slash           , U222A           ]}; // u U ù Ù / ∪
+  key <AD08> {[ i               , I               , U0133           , U0132           , backslash       , U2229           ]}; // i I ĳ Ĳ \ ∩
+  key <AD09> {[ o               , O               , oe              , OE              , bar             , U2283           ]}; // o O œ Œ | ⊃
+  key <AD10> {[ p               , P               , section         , paragraph       , VoidSymbol      , VoidSymbol      ]}; // p P § ¶
 
-    name[group1] = "French (Qwerty-Delafayette)";
-    name[group2] = "AltGr";
+  // Letters, second row
+  key <AC01> {[ a               , A               , agrave          , Agrave          , braceleft       , U27EA           ]}; // a A à À { ⟪
+  key <AC02> {[ s               , S               , ssharp          , U1E9E           , bracketleft     , U27E8           ]}; // s S ß ẞ [ ⟨
+  key <AC03> {[ d               , D               , eth             , Eth             , bracketright    , U27E9           ]}; // d D ð Ð ] ⟩
+  key <AC04> {[ f               , F               , ordfeminine     , VoidSymbol      , braceright      , U27EB           ]}; // f F ª   } ⟫
+  key <AC05> {[ g               , G               , dead_greek      , VoidSymbol      , copyright       , VoidSymbol      ]}; // g G Ω   ©
+  key <AC06> {[ h               , H               , leftarrow       , U21D0           , Home            , Left            ]}; // h H ← ⇐ ⇱
+  key <AC07> {[ j               , J               , downarrow       , U21D3           , Page_Down       , Down            ]}; // j J ↓ ⇓ ⇟
+  key <AC08> {[ k               , K               , uparrow         , U21D1           , Page_Up         , Up              ]}; // k K ↑ ⇑ ⇞
+  key <AC09> {[ l               , L               , rightarrow      , U21D2           , End             , Right           ]}; // l L → ⇒ ⇲
+  key <AC10> {[ ISO_Level3_Latch, ISO_Level3_Latch, Multi_key       , Multi_key       , ISO_Level3_Latch, ISO_Level3_Latch]}; // ③ ③ ⎄ ⎄ ③ ③
 
-    key.type[group1] = "FOUR_LEVEL";
-    key.type[group2] = "TWO_LEVEL";
+  // Letters, third row
+  key <AB01> {[ z               , Z               , VoidSymbol      , VoidSymbol      , underscore      , VoidSymbol      ]}; // z Z     _
+  key <AB02> {[ x               , X               , multiply        , U2716           , plus            , VoidSymbol      ]}; // x X × ✖ +
+  key <AB03> {[ c               , C               , ccedilla        , Ccedilla        , asciicircum     , VoidSymbol      ]}; // c C ç Ç ^
+  key <AB04> {[ v               , V               , U2713           , U2714           , dollar          , VoidSymbol      ]}; // v V ✓ ✔ $
+  key <AB05> {[ b               , B               , dagger          , doubledagger    , ampersand       , VoidSymbol      ]}; // b B † ‡ &
+  key <AB06> {[ n               , N               , ntilde          , Ntilde          , VoidSymbol      , VoidSymbol      ]}; // n N ñ Ñ
+  key <AB07> {[ m               , M               , masculine       , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // m M º
+  key <AB08> {[ comma           , semicolon       , periodcentered  , U2022           , comma           , VoidSymbol      ]}; // , ; · • ,
+  key <AB09> {[ period          , colon           , ellipsis        , notsign         , period          , VoidSymbol      ]}; // . : … ¬ .
+  key <AB10> {[ question        , questiondown    , U061F           , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // ? ¿ ؟
 
-    // Digits
-    key <AE01> {[ 1               , exclam          , U201E           , exclamdown      ],[ acute           , onesuperior     ]}; // 1 ! „ ¡ ´ ¹
-    key <AE02> {[ 2               , at              , U201C           , U2018           ],[ parenleft       , twosuperior     ]}; // 2 @ “ ‘ ( ²
-    key <AE03> {[ 3               , numbersign      , U201D           , U2019           ],[ parenright      , threesuperior   ]}; // 3 # ” ’ ) ³
-    key <AE04> {[ 4               , dollar          , VoidSymbol      , VoidSymbol      ],[ grave           , foursuperior    ]}; // 4 $     ` ⁴
-    key <AE05> {[ 5               , percent         , U2030           , VoidSymbol      ],[ VoidSymbol      , fivesuperior    ]}; // 5 % ‰     ⁵
-    key <AE06> {[ 6               , asciicircum     , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , sixsuperior     ]}; // 6 ^       ⁶
-    key <AE07> {[ 7               , ampersand       , VoidSymbol      , VoidSymbol      ],[ U2228           , sevensuperior   ]}; // 7 &     ∨ ⁷
-    key <AE08> {[ 8               , asterisk        , infinity        , VoidSymbol      ],[ U2227           , eightsuperior   ]}; // 8 * ∞   ∧ ⁸
-    key <AE09> {[ 9               , parenleft       , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , ninesuperior    ]}; // 9 (       ⁹
-    key <AE10> {[ 0               , parenright      , degree          , division        ],[ VoidSymbol      , zerosuperior    ]}; // 0 ) ° ÷   ⁰
+  // Space row
+  key <LCTL> {[ Control_L       , Control_L       , VoidSymbol      , VoidSymbol      , Delete          , VoidSymbol      ]}; // ⎈ ⎈     ⌦
+  key <LALT> {[ ISO_Level5_Shift, ISO_Level5_Shift, ISO_Level5_Shift, ISO_Level5_Shift, Return          , VoidSymbol      ]}; // ⑤ ⑤ ⑤ ⑤ ↵
+  key <SPCE> {[ space           , space           , Escape          , VoidSymbol      , BackSpace       , nobreakspace    ]}; // ␣ ␣ ⎋   ⌫
+  key <RALT> {[ ISO_Level5_Shift, ISO_Level5_Shift, ISO_Level5_Shift, ISO_Level5_Shift, Return          , VoidSymbol      ]}; // ⑤ ⑤ ⑤ ⑤ ↵
+  key <RCTL> {[ Control_R       , Control_R       , VoidSymbol      , VoidSymbol      , Delete          , VoidSymbol      ]}; // ⎈ ⎈     ⌦
 
-    // Letters, first row
-    key <AD01> {[ q               , Q               , ae              , AE              ],[ guillemotleft   , U2039           ]}; // q Q æ Æ « ‹
-    key <AD02> {[ w               , W               , eacute          , Eacute          ],[ less            , lessthanequal   ]}; // w W é É < ≤
-    key <AD03> {[ e               , E               , egrave          , Egrave          ],[ greater         , greaterthanequal]}; // e E è È > ≥
-    key <AD04> {[ r               , R               , registered      , trademark       ],[ guillemotright  , U203A           ]}; // r R ® ™ » ›
-    key <AD05> {[ t               , T               , thorn           , Thorn           ],[ VoidSymbol      , VoidSymbol      ]}; // t T þ Þ
-    key <AD06> {[ y               , Y               , dead_currency   , VoidSymbol      ],[ U2282           , VoidSymbol      ]}; // y Y ¤   ⊂
-    key <AD07> {[ u               , U               , ugrave          , Ugrave          ],[ U222A           , VoidSymbol      ]}; // u U ù Ù ∪
-    key <AD08> {[ i               , I               , U0133           , U0132           ],[ U2229           , VoidSymbol      ]}; // i I ĳ Ĳ ∩
-    key <AD09> {[ o               , O               , oe              , OE              ],[ U2283           , VoidSymbol      ]}; // o O œ Œ ⊃
-    key <AD10> {[ p               , P               , section         , paragraph       ],[ VoidSymbol      , VoidSymbol      ]}; // p P § ¶
+  // Left Pinky keys
+  key <TLDE> {[ asciitilde      , dead_tilde      , U201E           , VoidSymbol      , U2248           , U2249           ]}; // ~ ◌̃ „   ≈ ≉
+  key <TAB>  {[ Tab             , ISO_Left_Tab    , Escape          , Escape          , Escape          , Escape          ]}; // ↹ ↹ ⎋ ⎋ ⎋ ⎋
+  key <CAPS> {[ Control_L       , Control_L       , Escape          , Escape          , Escape          , Escape          ]}; // ⎈ ⎈ ⎋ ⎋ ⎋ ⎋
+  key <LSGT> {[ Alt_L           , Alt_L           , VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // ⎇ ⎇
 
-    // Letters, second row
-    key <AC01> {[ a               , A               , agrave          , Agrave          ],[ braceleft       , U27EA           ]}; // a A à À { ⟪
-    key <AC02> {[ s               , S               , ssharp          , U1E9E           ],[ bracketleft     , U27E8           ]}; // s S ß ẞ [ ⟨
-    key <AC03> {[ d               , D               , eth             , Eth             ],[ bracketright    , U27E9           ]}; // d D ð Ð ] ⟩
-    key <AC04> {[ f               , F               , ordfeminine     , VoidSymbol      ],[ braceright      , U27EB           ]}; // f F ª   } ⟫
-    key <AC05> {[ g               , G               , dead_greek      , VoidSymbol      ],[ copyright       , VoidSymbol      ]}; // g G Ω   ©
-    key <AC06> {[ h               , H               , leftarrow       , U21D0           ],[ Home            , VoidSymbol      ]}; // h H ← ⇐ ⇱
-    key <AC07> {[ j               , J               , downarrow       , U21D3           ],[ slash           , VoidSymbol      ]}; // j J ↓ ⇓ /
-    key <AC08> {[ k               , K               , uparrow         , U21D1           ],[ backslash       , VoidSymbol      ]}; // k K ↑ ⇑ \
-    key <AC09> {[ l               , L               , rightarrow      , U21D2           ],[ End             , VoidSymbol      ]}; // l L → ⇒ ⇲
-    key <AC10> {[ ISO_Level3_Latch, ISO_Level3_Latch, Multi_key       , Multi_key       ],[ VoidSymbol      , VoidSymbol      ]}; // magic
+  // Right Pinky keys
+  key <AE11> {[ minus           , underscore      , overline        , VoidSymbol      , emdash          , endash          ]}; // - _ ‾   — –
+  key <AE12> {[ equal           , plus            , notequal        , VoidSymbol      , plusminus       , U2213           ]}; // = + ≠   ± ∓
+  key <AD11> {[ dead_circumflex , dead_acute      , dead_caron      , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // ◌̂ ◌́ ◌̌
+  key <AD12> {[ dead_diaeresis  , dead_grave      , dead_breve      , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // ◌̈ ◌̀ ◌̆
+  key <AC11> {[ apostrophe      , quotedbl        , dead_schwa      , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // ' " ə
+  key <AC12> {[ Multi_key       , Multi_key       , VoidSymbol      , VoidSymbol      , VoidSymbol      , VoidSymbol      ]}; // ⑦ ⑦
 
-    // Letters, third row
-    key <AB01> {[ z               , Z               , VoidSymbol      , VoidSymbol      ],[ underscore      , VoidSymbol      ]}; // z Z     _
-    key <AB02> {[ x               , X               , multiply        , U2716           ],[ plus            , VoidSymbol      ]}; // x X × ✖ +
-    key <AB03> {[ c               , C               , ccedilla        , Ccedilla        ],[ asciicircum     , VoidSymbol      ]}; // c C ç Ç ^
-    key <AB04> {[ v               , V               , U2713           , U2714           ],[ dollar          , VoidSymbol      ]}; // v V ✓ ✔ $
-    key <AB05> {[ b               , B               , dagger          , doubledagger    ],[ ampersand       , VoidSymbol      ]}; // b B † ‡ &
-    key <AB06> {[ n               , N               , ntilde          , Ntilde          ],[ VoidSymbol      , VoidSymbol      ]}; // n N ñ Ñ
-    key <AB07> {[ m               , M               , masculine       , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // m M º
-    key <AB08> {[ comma           , semicolon       , periodcentered  , U2022           ],[ comma           , VoidSymbol      ]}; // , ; · • ,
-    key <AB09> {[ period          , colon           , ellipsis        , notsign         ],[ period          , VoidSymbol      ]}; // . : … ¬ .
-    key <AB10> {[ question        , questiondown    , U061F           , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // ? ¿ ؟
-
-    // Left Pinky keys
-    key <TLDE> {[ asciitilde      , dead_tilde      , VoidSymbol      , VoidSymbol      ],[ U2248           , U2249           ]}; // ~ ◌̃     ≈ ≉
-    key <LSGT> {[ Alt_L           , Alt_L          ], type = "TWO_LEVEL" };
-
-    // Right Pinky keys
-    key <AE11> {[ minus           , underscore      , overline        , VoidSymbol      ],[ emdash          , endash          ]}; // - _ ‾   — –
-    key <AE12> {[ equal           , plus            , notequal        , VoidSymbol      ],[ plusminus       , U2213           ]}; // = + ≠   ± ∓
-    key <AD11> {[ dead_circumflex , dead_acute      , dead_caron      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // ◌̂ ◌́ ◌̌
-    key <AD12> {[ dead_diaeresis  , dead_grave      , dead_breve      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // ◌̈ ◌̀ ◌̆
-    key <AC11> {[ apostrophe      , quotedbl        , dead_schwa      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // ' " ə
-    key <AC12> {[ bar             , brokenbar       , VoidSymbol      , VoidSymbol      ],[ VoidSymbol      , VoidSymbol      ]}; // | ¦
-
-    // Space bar
-    key <SPCE> {[ space           , space           , VoidSymbol      , VoidSymbol      ],[ Escape          , nobreakspace    ]};
-
-    // Arrows - AltGr + Arrow is hard to type :(
-    // left and right triangles are problematic because they are rendered as Emojis in certain apps and there's no way to apply VS15
-    key <LEFT> {[ NoSymbol        , Home            , U25C0           , U25C1           ],[ Home      ]};
-    key <DOWN> {[ NoSymbol        , Page_Down       , U25BC           , U25BD           ],[ Page_Down ]};
-    key <UP>   {[ NoSymbol        , Page_Up         , U25B2           , U25B3           ],[ Page_Up   ]};
-    key <RGHT> {[ NoSymbol        , End             , U25B6           , U25B7           ],[ End       ]};
-    key <PGUP> {[ NoSymbol        , Home            , Home            , Home            ],[ Home      ]};
-    key <PGDN> {[ NoSymbol        , End             , End             , End             ],[ End       ]};
-
-    // AltGr
-    // Note: the `ISO_Level5_Latch` here is meaningless but helps with Chromium (no idea why)
-    key <RALT> {
-      type = "TWO_LEVEL",
-      symbols = [ ISO_Level5_Latch, ISO_Level5_Latch ],
-      actions = [ SetGroup(group=2), SetGroup(group=2) ]
-    };
-    key <LALT> {
-      type = "TWO_LEVEL",
-      symbols = [ ISO_Level5_Latch, ISO_Level5_Latch ],
-      actions = [ SetGroup(group=2), SetGroup(group=2) ]
-    };
-
-    // Lock AltGr (2nd group)
-    key <PRSC> {[ ISO_Next_Group, ISO_Next_Group ], [ ISO_Next_Group, ISO_Next_Group ] };
-
-    // Print screen as symmetric Super_L
-    // key <PRSC> {[ Hyper_R, Hyper_R ]};
-    // modifier_map Mod4 { <HYPR> };
-
-    // Shifts - needs the "LatchMods" section above to work
-    // Press one shift then the other one to enable/disable Caps_Lock
-    // key <RTSH> { [ ISO_Level2_Latch, Caps_Lock ] };
-
-    // TypeMatrix 2030 in 106 mode (Fn + F3 to activate)
-
-    // Alt and AltGr are "switched" up side down to be compatible with Laptop
-
-    // [ Ctrl ][ Super ][ AltGr ][ Space ][  Alt  ][ Super ]
-    //         [ Super ][  Alt  ]         [ AltGr ]
-
-    // Antislash key - Romaji keycode 97
-    // key <AB11> {[ backslash, bar, VoidSymbol, VoidSymbol ],[ brokenbar, VoidSymbol ]};
-
-    // These keys are remapped to Super_L via xmodmap (for now)
-    // Shuffle key - Muhenkan keycode 102
-    // key <MUHE> {type[group1] = "ONE_LEVEL", [ Super_L ]};
-    // modifier_map Mod4 { <MUHE> };
-    // key <MUHE> {
-    //   type = "TWO_LEVEL",
-    //   symbols = [ ISO_Level5_Latch, ISO_Level5_Latch ],
-    //   actions = [ SetGroup(group=2), SetGroup(group=2) ]
-    // };
-
-    // Desktop key - Henkan keycode 100
-    // key <HENK> {type[group1] = "ONE_LEVEL", [ Super_L ]};
-    // modifier_map Mod4 { <HENK> };
-    // key <HENK> {[ Alt_L ]};
-
-    // Play key, next to left ctrl
-    // key <I172> {type[group1] = "ONE_LEVEL", [ Control_L ]};
-    // modifier_map Control { <I172> };
-
-    // key <MENU> {type[group1] = "ONE_LEVEL", [ Super_L ]};
-    // key <HOME> {type[group1] = "ONE_LEVEL", [ Super_L ]};
-
-    // keys right of p, useful for kakoune
-
-    // // dead key shift, lock shift
-    // key <AD11> {
-    //   type = "TWO_LEVEL",
-    //   symbols = [ VoidSymbol, VoidSymbol ],
-    //   actions = [ LatchMods(modifiers = Shift), LockMods(modifiers = Shift) ]
-    // };
-
-    // // dead key alt, lock alt
-    // key <AD12> {
-    //   type = "TWO_LEVEL",
-    //   symbols = [ VoidSymbol, VoidSymbol ],
-    //   actions = [ LatchMods(modifiers = Mod1), LockMods(modifiers = Mod1) ]
-    // };
-
-    // // emergency reset
-    // key <PRSC> {
-    //    type = "TWO_LEVEL",
-    //    symbols = [ VoidSymbol, VoidSymbol ],
-    //    // actions = [ SetMods(modifiers = none), SetMods(modifiers = none) ]
-    //    actions = [ SetMods(clearLocks), SetMods(clearLocks) ]
-    // };
-  };
+  // Arrows
+  key <LEFT> {[ NoSymbol        , Home            , U25C0           , U25C1           , Home      ]};
+  key <DOWN> {[ NoSymbol        , Page_Down       , U25BC           , U25BD           , Page_Down ]};
+  key <UP>   {[ NoSymbol        , Page_Up         , U25B2           , U25B3           , Page_Up   ]};
+  key <RGHT> {[ NoSymbol        , End             , U25B6           , U25B7           , End       ]};
+  key <PGUP> {[ NoSymbol        , Home            , Home            , Home            , Home      ]};
+  key <PGDN> {[ NoSymbol        , End             , End             , End             , End       ]};
+};
 };
