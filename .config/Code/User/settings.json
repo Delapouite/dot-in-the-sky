@@ -134,8 +134,10 @@
   "js/ts.referencesCodeLens.showOnAllFunctions": true,
   "js/ts.updateImportsOnFileMove.enabled": "always",
 
-  /// py
   "python.analysis.typeCheckingMode": "strict",
+
+  "xml.server.preferBinary": true,
+
   // extensions
 
   "atlascode.bitbucket.enabled": true,
@@ -144,7 +146,6 @@
   "atlascode.jira.enabled": true,
   "atlascode.jira.explorer.enabled": true,
   "atlascode.jira.statusbar.enabled": false,
-  /// azure
   "azureFunctions.showProjectWarning": false,
   "azureResourceGroups.groupBy": "resourceType",
   "azurite.location": ".azurite",
@@ -158,25 +159,36 @@
       "addWords": true,
     },
   },
+  "containers.containers.groupBy": "State",
+  "containers.containers.description": ["ContainerName", "State", "Status"],
   "cosmosDB.showSavePrompt": false,
   "deno.codeLens.implementations": true,
   "deno.codeLens.references": true,
   "deno.codeLens.referencesAllFunctions": true,
-  "docker.containers.groupBy": "State",
-  "docker.containers.description": ["ContainerName", "State", "Status"],
+  "docker.extension.enableComposeLanguageServer": false,
+  "errorLens.enabledDiagnosticLevels": ["error", "warning", "info", "hint"],
+  "errorLens.codeLensTemplate": "$severity $message $source",
+  "errorLens.gutterIconsEnabled": true,
+  "errorLens.messageTemplate": "$message $source",
   "eslint.alwaysShowStatus": true,
   "eslint.debug": true,
-  "stylelint.validate": ["css", "scss"],
+  "githubPullRequests.remotes": ["github"],
+  "gitlab.duoCodeSuggestions.enabled": false,
   "gitlens.blame.ignoreWhitespace": true,
   "gitlens.codeLens.enabled": false,
   "gitlens.sortBranchesBy": "date:desc",
+  "gitlens.views.commitDetails.files.layout": "tree",
   "gitlens.views.remotes.branches.layout": "list",
-  /*
-  "jest.autoRun": {
-    "watch": false,
-    "onSave": "test-src-file"
+  "jest.runMode": {
+    "type": "on-save",
+    "testFileOnly": true,
+    "coverage": true,
   },
-  */
+  "liveSassCompile.settings.showOutputWindowOn": "Debug",
+  "mise.checkForNewMiseVersion": false,
+  "sonarlint.output.showAnalyzerLogs": true,
+  "sonarlint.output.showVerboseLogs": true,
+  "stylelint.validate": ["css", "scss"],
   "terraform.codelens.referenceCount": true,
   // format
   "prettier.semi": false,
@@ -204,14 +216,10 @@
     },
     {
       "fileMatch": ["manifest.json"],
-      "url": "https://json.schemastore.org/webextension.json"
-    }
+      "url": "https://json.schemastore.org/webextension.json",
+    },
   ],
-  "xml.server.preferBinary": true,
-  // point to this specific version fixing the "condition" keys
-  "yaml.schemas": {
-    "https://bitbucket.org/atlassianlabs/atlascode/raw/f61ec5b742d3df75932b3c65d78e3c7e1cb67854/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
-  },
+  "json.trace.server": "verbose",
   // telemetry
   "telemetry.telemetryLevel": "off",
   "nxConsole.enableTelemetry": false,
@@ -270,29 +278,29 @@
       "items": {
         "f": {
           "text": "find",
-          "command": "workbench.action.quickOpen"
+          "command": "workbench.action.quickOpen",
         },
         "j": {
           "text": "next",
-          "command": "workbench.action.nextEditorInGroup"
+          "command": "workbench.action.nextEditorInGroup",
         },
         "k": {
           "text": "previous",
-          "command": "workbench.action.previousEditorInGroup"
+          "command": "workbench.action.previousEditorInGroup",
         },
         "d": {
           "text": "delete",
-          "command": "workbench.action.closeActiveEditor"
+          "command": "workbench.action.closeActiveEditor",
         },
         "o": {
           "text": "delete others",
-          "command": "workbench.action.closeOtherEditors"
+          "command": "workbench.action.closeOtherEditors",
         },
         "c": {
           "text": "config",
-          "command": "workbench.action.openSettingsJson"
-        }
-      }
-    }
+          "command": "workbench.action.openSettingsJson",
+        },
+      },
+    },
   },
 }
