@@ -3,6 +3,7 @@ set -x PAGER 'less --jump-target 5' # scrolloff
 set -x VISUAL kak
 # XDG user directories
 set -x GOBIN "$HOME/.local/bin"
+set -x GOPATH "$HOME/.local/share/go"
 set -x FZF_DEFAULT_OPTS_FILE "$HOME/.config/fzf/config"
 set -x NPM_CONFIG_USERCONFIG "$HOME/.config/npm/config"
 
